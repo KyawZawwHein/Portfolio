@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Engineering & Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS RESET & VARIABLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-main: #0f1115;
+      --bg-card: #181b20;
+      --bg-card-hover: #1f232b;
+      --border-color: #2a2e37;
+      
+      --text-primary: #f0f2f5;
+      --text-secondary: #9da5b4;
+      --text-muted: #626a7a;
+      
+      --accent: #10b981; /* Emerald Green */
+      --accent-glow: rgba(16, 185, 129, 0.15);
+      --accent-hover: #059669;
+      
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* CONTAINER & LAYOUT */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-family: var(--font-mono);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* TYPOGRAPHY HELPERS */
+    .section-tag {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 40px;
+    }
+
+    /* BUTTONS & LINKS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      min-height: 48px; /* Mobile touch optimization */
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #000;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-card);
+      border-color: var(--text-muted);
+    }
+
+    /* SECTION 1: HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 130px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background-color: var(--accent-glow);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero-name {
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 32px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .profile-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .profile-img-container {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .profile-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+      transition: filter 0.3s ease;
+    }
+
+    .profile-img-container:hover img {
+      filter: grayscale(0%);
+    }
+
+    /* SECTION 2: ABOUT ME */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .skills-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      height: fit-content;
+    }
+
+    .skills-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+    }
+
+    /* SECTION 3: PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--text-muted);
+      background-color: var(--bg-card-hover);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .project-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: color 0.2s ease;
+      padding: 4px;
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE MEDIA QUERIES */
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+
+      .profile-wrapper {
+        max-width: 320px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-card);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">&lt;Dev /&gt;</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        &#9776;
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about"> About</a></li>
+        <li><a href="#projects"> Work</a></li>
+        <li><a href="pixelhein.dev@gmail.com"> Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+   
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="status-badge">
+          <span class="status-dot"></span> Available for projects & opportunities
+        </div>
+        <h1 class="hero-name">Kyaw Zaww Hein</h1>
+        <p class="hero-role">Developer</p>
+        <p class="hero-bio">
+          Building practical, performance-driven applications with clean architecture and modern tools. Focused on mobile apps, smart algorithms, and secure systems.
+        </p>
+        <div class="hero-actions">
+        <!-- Download CV Button -->
+          <a href="assets/Kyaw_Zaww_Hein's_Resume.pdf" download="Kyaw_Zaww_Hein's_Resume.pdf" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"></path>
+            </svg>
+            Download CV
+          </a>
+        
+        <a href="https://github.com/KyawZawwHein" target="_blank" class="btn btn-secondary">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub Profile
+        </a>
+        </div>
+      </div>
+      
+      <div class="profile-wrapper">
+        <div class="profile-img-container">
+          <img src="assets/photo_2026-07-23_13-58-59.jpg" alt="Profile Picture">
+        </div>
+      </div>
+    </section>
+
+  
+    <section id="about">
+      <span class="section-tag">Background</span>
+      <h2 class="section-title">About Me</h2>
+      
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Hello! I am Developer passionate about building reliable digital systems, custom mobile applications, and efficient software architecture. I enjoy taking complex requirements and turning them into simple, maintainable solutions.
+          </p>
+          <p>
+            My work spans mobile and web application development, backend integrations, and exploring technical domains like Computer Vision, network auditing, and intelligent LLM interfaces.
+          </p>
+          <p>
+            When building software, I focus heavily on technical precision, code clarity, and continuous learning to keep pace with evolving tools and techniques.
+          </p>
+        </div>
+
+        <div class="skills-card">
+          <h3>Core Technologies</h3>
+          <div class="tag-list">
+            <span class="tag">React Native</span>
+            <span class="tag">JavaScript / TS</span>
+            <span class="tag">Python</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Git & GitHub</span>
+            <span class="tag">Computer Vision</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="projects">
+      <span class="section-tag">Work</span>
+      <h2 class="section-title">Featured Projects</h2>
+
+      <div class="projects-grid">
+        
+       
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <h3 class="project-title">Travel & Navigation App</h3>
+              <div class="project-links">
+                <a href="https://github.com/yourusername/project1" target="_blank" title="View Source Code">
+                  &#x2197;
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">
+              A comprehensive mobile application designed for trip planning, discovery of local resources, map integration, and route navigation logic.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span>React Native</span> &bull; <span>Expo</span> &bull; <span>Firebase</span>
+          </div>
+        </div>
+
+       
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <h3 class="project-title">Computer Vision Tracking</h3>
+              <div class="project-links">
+                <a href="https://github.com/yourusername/project2" target="_blank" title="View Source Code">
+                  &#x2197;
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Real-time vehicle detection and speed tracking system utilizing custom-trained models and video stream integration.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span>Python</span> &bull; <span>YOLOv8</span> &bull; <span>OpenCV</span>
+          </div>
+        </div>
+        <!-- The Little Boy (Unity Game) -->
+        <div class="project-card">
+        <div>
+            <div class="project-header">
+            <h3 class="project-title">The Little Boy (3D Survival Game)</h3>
+            <div class="project-links">
+                <a href="https://github.com/yourusername/the-little-boy" target="_blank" title="View Source Code">
+                &#x2197;
+                </a>
+            </div>
+            </div>
+            <p class="project-desc">
+            A 3D third-person survival game built in Unity. Features a custom character controller, wave-based enemy AI, multi-weapon switching, parkour movement, and interactive HUD/health systems.
+            </p>
+        </div>
+        <div class="project-tech">
+            <span>Unity</span> &bull; <span>C#</span> &bull; <span>3D Game AI</span> &bull; <span>OOP Architecture</span>
+        </div>
+        </div>
+
+        
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <h3 class="project-title">Security & Tunneling Tool</h3>
+              <div class="project-links">
+                <a href="https://github.com/yourusername/project3" target="_blank" title="View Source Code">
+                  &#x2197;
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Network auditing project demonstrating secure reverse SSH tunneling and defensive security analysis techniques.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span>Linux</span> &bull; <span>Networking</span> &bull; <span>Bash</span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card">
+          <div>
+            <div class="project-header">
+              <h3 class="project-title">AI Assistant Integration</h3>
+              <div class="project-links">
+                <a href="https://github.com/yourusername/project4" target="_blank" title="View Source Code">
+                  &#x2197;
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Custom conversational interface connecting application frontends with LLM endpoints for intelligent assistance.
+            </p>
+          </div>
+          <div class="project-tech">
+            <span>Node.js</span> &bull; <span>Gemini API</span> &bull; <span>REST</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Designed & Developed by Kyaw Zaww Hein.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle logic
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
