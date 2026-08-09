@@ -103,10 +103,26 @@
       font-size: 0.9rem;
       font-family: var(--font-mono);
       transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
     }
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .menu-toggle {
@@ -151,6 +167,7 @@
       transition: all 0.2s ease;
       cursor: pointer;
       min-height: 48px; /* Mobile touch optimization */
+      border: 1px solid transparent;
     }
 
     .btn-primary {
@@ -163,6 +180,7 @@
       background-color: var(--accent-hover);
       border-color: var(--accent-hover);
       box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
     }
 
     .btn-secondary {
@@ -174,6 +192,65 @@
     .btn-secondary:hover {
       background-color: var(--bg-card);
       border-color: var(--text-muted);
+      transform: translateY(-2px);
+    }
+
+    /* SCROLL REVEAL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal-stagger.visible .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger.visible .reveal-item:nth-child(1) { transition-delay: 0.05s; }
+    .reveal-stagger.visible .reveal-item:nth-child(2) { transition-delay: 0.12s; }
+    .reveal-stagger.visible .reveal-item:nth-child(3) { transition-delay: 0.19s; }
+    .reveal-stagger.visible .reveal-item:nth-child(4) { transition-delay: 0.26s; }
+    .reveal-stagger.visible .reveal-item:nth-child(5) { transition-delay: 0.33s; }
+    .reveal-stagger.visible .reveal-item:nth-child(6) { transition-delay: 0.4s; }
+
+    /* HERO ENTRANCE ANIMATION */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-anim {
+      opacity: 0;
+      animation: fadeSlideUp 0.7s ease forwards;
+    }
+
+    .hero-anim.delay-1 { animation-delay: 0.1s; }
+    .hero-anim.delay-2 { animation-delay: 0.2s; }
+    .hero-anim.delay-3 { animation-delay: 0.3s; }
+    .hero-anim.delay-4 { animation-delay: 0.4s; }
+    .hero-anim.delay-5 { animation-delay: 0.5s; }
+
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { box-shadow: 0 0 0 6px transparent; }
     }
 
     /* SECTION 1: HERO */
@@ -205,6 +282,7 @@
       background-color: var(--accent);
       border-radius: 50%;
       box-shadow: 0 0 8px var(--accent);
+      animation: pulseDot 2s infinite ease-in-out;
     }
 
     .hero-name {
@@ -256,11 +334,12 @@
       height: 100%;
       object-fit: cover;
       filter: grayscale(20%);
-      transition: filter 0.3s ease;
+      transition: filter 0.3s ease, transform 0.4s ease;
     }
 
     .profile-img-container:hover img {
       filter: grayscale(0%);
+      transform: scale(1.04);
     }
 
     /* SECTION 2: ABOUT ME */
@@ -282,6 +361,11 @@
       border-radius: 12px;
       padding: 24px;
       height: fit-content;
+      transition: border-color 0.3s ease;
+    }
+
+    .skills-card:hover {
+      border-color: var(--text-muted);
     }
 
     .skills-card h3 {
@@ -304,6 +388,13 @@
       border-radius: 6px;
       font-size: 0.8rem;
       font-family: var(--font-mono);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
     }
 
     /* SECTION 3: PROJECTS */
@@ -321,13 +412,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       border-color: var(--text-muted);
       background-color: var(--bg-card-hover);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .project-header {
@@ -347,12 +439,14 @@
       color: var(--text-muted);
       text-decoration: none;
       font-size: 1.2rem;
-      transition: color 0.2s ease;
+      transition: color 0.2s ease, transform 0.2s ease;
       padding: 4px;
+      display: inline-block;
     }
 
     .project-links a:hover {
       color: var(--accent);
+      transform: translate(2px, -2px);
     }
 
     .project-desc {
@@ -370,6 +464,87 @@
       color: var(--accent);
     }
 
+    /* SECTION 4: CONTACT */
+    .contact-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .contact-intro {
+      color: var(--text-secondary);
+      max-width: 520px;
+      font-size: 1rem;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .contact-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background-color: var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .contact-card-text .contact-label {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .contact-card-text .contact-value {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
     /* FOOTER */
     footer {
       padding: 40px 0;
@@ -379,6 +554,12 @@
     }
 
     /* RESPONSIVE MEDIA QUERIES */
+    @media (min-width: 640px) {
+      .contact-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     @media (min-width: 768px) {
       .hero {
         grid-template-columns: 1.2fr 0.8fr;
@@ -423,6 +604,15 @@
         width: 100%;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -430,32 +620,31 @@
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="container nav-container">
-      <a href="#" class="nav-logo">&lt;Dev /&gt;</a>
+      <a href="#hero" class="nav-logo">&lt;Dev /&gt;</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
         &#9776;
       </button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#about"> About</a></li>
         <li><a href="#projects"> Work</a></li>
-        <li><a href="pixelhein.dev@gmail.com"> Contact</a></li>
+        <li><a href="#contact"> Contact</a></li>
       </ul>
     </div>
   </nav>
 
   <main class="container">
 
-   
     <section class="hero" id="hero">
       <div class="hero-content">
-        <div class="status-badge">
-          <span class="status-dot"></span> Available for projects & opportunities
+        <div class="status-badge hero-anim delay-1">
+          <span class="status-dot"></span> Open to new projects & opportunities
         </div>
-        <h1 class="hero-name">Kyaw Zaww Hein</h1>
-        <p class="hero-role">Developer</p>
-        <p class="hero-bio">
-          Building practical, performance-driven applications with clean architecture and modern tools. Focused on mobile apps, smart algorithms, and secure systems.
+        <h1 class="hero-name hero-anim delay-2">Kyaw Zaww Hein</h1>
+        <p class="hero-role hero-anim delay-3">Developer</p>
+        <p class="hero-bio hero-anim delay-4">
+          I like turning messy problems into software that actually works — mostly mobile apps, computer vision experiments, and the occasional detour into network security.
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions hero-anim delay-5">
         <!-- Download CV Button -->
           <a href="assets/Kyaw_Zaww_Hein's_Resume.pdf" download="Kyaw_Zaww_Hein's_Resume.pdf" class="btn btn-primary">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -471,7 +660,7 @@
         </div>
       </div>
       
-      <div class="profile-wrapper">
+      <div class="profile-wrapper hero-anim delay-3">
         <div class="profile-img-container">
           <img src="assets/photo_2026-07-23_13-58-59.jpg" alt="Profile Picture">
         </div>
@@ -480,23 +669,23 @@
 
   
     <section id="about">
-      <span class="section-tag">Background</span>
-      <h2 class="section-title">About Me</h2>
+      <span class="section-tag reveal">Background</span>
+      <h2 class="section-title reveal">About Me</h2>
       
       <div class="about-grid">
-        <div class="about-text">
+        <div class="about-text reveal">
           <p>
-            Hello! I am Developer passionate about building reliable digital systems, custom mobile applications, and efficient software architecture. I enjoy taking complex requirements and turning them into simple, maintainable solutions.
+            Hey, I'm Kyaw. I build things — mostly mobile apps, with a habit of wandering into computer vision, network security, and whatever else looks interesting that week.
           </p>
           <p>
-            My work spans mobile and web application development, backend integrations, and exploring technical domains like Computer Vision, network auditing, and intelligent LLM interfaces.
+            Most of my day-to-day work is mobile and web development, but I keep coming back to computer vision projects and LLM-powered tools because there's always something new to figure out.
           </p>
           <p>
-            When building software, I focus heavily on technical precision, code clarity, and continuous learning to keep pace with evolving tools and techniques.
+            I'd rather write code I still understand six months from now than chase every new framework that pops up. That said, I'm always picking up something — the learning part never really stops.
           </p>
         </div>
 
-        <div class="skills-card">
+        <div class="skills-card reveal">
           <h3>Core Technologies</h3>
           <div class="tag-list">
             <span class="tag">React Native</span>
@@ -514,24 +703,24 @@
 
     
     <section id="projects">
-      <span class="section-tag">Work</span>
-      <h2 class="section-title">Featured Projects</h2>
+      <span class="section-tag reveal">Work</span>
+      <h2 class="section-title reveal">Featured Projects</h2>
 
-      <div class="projects-grid">
+      <div class="projects-grid reveal-stagger reveal">
         
        
-        <div class="project-card">
+        <div class="project-card reveal-item">
           <div>
             <div class="project-header">
               <h3 class="project-title">Travel & Navigation App</h3>
               <div class="project-links">
-                <a href="https://github.com/yourusername/project1" target="_blank" title="View Source Code">
+                <a href="https://github.com/PixelBot-DevTeam/Travel_matee" target="_blank" title="View Source Code">
                   &#x2197;
                 </a>
               </div>
             </div>
             <p class="project-desc">
-              A comprehensive mobile application designed for trip planning, discovery of local resources, map integration, and route navigation logic.
+              A mobile app for trip planning — discovering local spots, pulling up maps, and working out routes without the usual hassle.
             </p>
           </div>
           <div class="project-tech">
@@ -540,18 +729,18 @@
         </div>
 
        
-        <div class="project-card">
+        <div class="project-card reveal-item">
           <div>
             <div class="project-header">
               <h3 class="project-title">Computer Vision Tracking</h3>
               <div class="project-links">
-                <a href="https://github.com/yourusername/project2" target="_blank" title="View Source Code">
+                <a href="https://github.com/KyawZawwHein/SpeedyCam" target="_blank" title="View Source Code">
                   &#x2197;
                 </a>
               </div>
             </div>
             <p class="project-desc">
-              Real-time vehicle detection and speed tracking system utilizing custom-trained models and video stream integration.
+              A real-time vehicle detection and speed tracking system, built around a custom-trained model and live video streams.
             </p>
           </div>
           <div class="project-tech">
@@ -559,7 +748,7 @@
           </div>
         </div>
         <!-- The Little Boy (Unity Game) -->
-        <div class="project-card">
+        <!-- <div class="project-card reveal-item">
         <div>
             <div class="project-header">
             <h3 class="project-title">The Little Boy (3D Survival Game)</h3>
@@ -576,21 +765,21 @@
         <div class="project-tech">
             <span>Unity</span> &bull; <span>C#</span> &bull; <span>3D Game AI</span> &bull; <span>OOP Architecture</span>
         </div>
-        </div>
+        </div> -->
 
         
-        <div class="project-card">
+        <div class="project-card reveal-item">
           <div>
             <div class="project-header">
               <h3 class="project-title">Security & Tunneling Tool</h3>
               <div class="project-links">
-                <a href="https://github.com/yourusername/project3" target="_blank" title="View Source Code">
+                <a href="https://github.com/KyawZawwHein/security-tunneling_tool" target="_blank" title="View Source Code">
                   &#x2197;
                 </a>
               </div>
             </div>
             <p class="project-desc">
-              Network auditing project demonstrating secure reverse SSH tunneling and defensive security analysis techniques.
+              A network auditing project built around secure reverse SSH tunneling and defensive security analysis.
             </p>
           </div>
           <div class="project-tech">
@@ -599,31 +788,90 @@
         </div>
 
         <!-- Project 4 -->
-        <div class="project-card">
+        <div class="project-card reveal-item">
+          
           <div>
             <div class="project-header">
+                
               <h3 class="project-title">AI Assistant Integration</h3>
               <div class="project-links">
-                <a href="https://github.com/yourusername/project4" target="_blank" title="View Source Code">
+                <a href="https://github.com/KyawZawwHein/AI_Service_TravelMateChatbot" target="_blank" title="View Source Code">
                   &#x2197;
                 </a>
               </div>
             </div>
             <p class="project-desc">
-              Custom conversational interface connecting application frontends with LLM endpoints for intelligent assistance.
+              A conversational interface wiring app frontends up to LLM endpoints, so users can just ask for what they need.
             </p>
           </div>
           <div class="project-tech">
             <span>Node.js</span> &bull; <span>Gemini API</span> &bull; <span>REST</span>
           </div>
         </div>
+          <div class="project-card reveal-item">
 
+            <div> 
+              <div class="project-header">
+
+              <h3 class="project-title">Hospital Management System</h3>
+                <div class="project-links">
+              <a href="https://github.com/KyawZawwHein/hospital_management_system/tree/main" target="_blank" title="View Source Code">
+                &#x2197;
+              </a>
+              </div>
+              </div>
+          <p class="project-desc">
+            A web-based system for handling patient registration, doctor records, appointments, and general hospital admin from one place.
+          </p>
+
+          </div> <div class="project-tech"> <span>PHP</span> &bull; <span>MySQL</span> &bull; <span>HTML</span> &bull; <span>CSS</span> 
+          </div> 
+          </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT -->
+    <section id="contact">
+      <span class="section-tag reveal">Get In Touch</span>
+      <h2 class="section-title reveal">Let's Talk</h2>
+
+      <div class="contact-wrapper reveal">
+        <p class="contact-intro">
+          Got a project in mind, a question, or just want to say hi? My inbox is open — I usually reply within a day or two.
+        </p>
+
+        <div class="contact-cards">
+          <a href="mailto:pixelhein.dev@gmail.com" class="contact-card" id="emailCard">
+            <span class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">pixelhein.dev@gmail.com</span>
+            </span>
+            <span class="copy-feedback" id="copyFeedback">Copied!</span>
+          </a>
+
+          <a href="https://github.com/KyawZawwHein" target="_blank" class="contact-card">
+            <span class="contact-icon">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </span>
+            <span class="contact-card-text">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/KyawZawwHein</span>
+            </span>
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
+  <footer class="reveal">
     <div class="container">
       <p>&copy; 2026 Designed & Developed by Kyaw Zaww Hein.</p>
     </div>
@@ -644,6 +892,32 @@
         navLinks.classList.remove('active');
       });
     });
+
+    // Scroll reveal animations
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Copy email to clipboard on click (still opens mail client on tap too)
+    const emailCard = document.getElementById('emailCard');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    if (emailCard && navigator.clipboard) {
+      emailCard.addEventListener('click', () => {
+        navigator.clipboard.writeText('pixelhein.dev@gmail.com').then(() => {
+          copyFeedback.classList.add('show');
+          setTimeout(() => copyFeedback.classList.remove('show'), 1500);
+        }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
